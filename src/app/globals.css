@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --color-paper: #f3efe7;
+  --color-ink: #1c1915;
+  --color-muted: #6f675c;
+  --color-line: #e4d9c8;
+  --color-accent: #b4532a;
+  --color-accent-dark: #8a3d1c;
+  --color-sidebar: #231f1b;
+  --color-good: #246349;
+  --color-warn: #8a5a12;
+  --color-bad: #8f2d2d;
+  --color-panel: #fffcf8;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    min-height: 100vh;
+    min-height: 100dvh;
+    max-width: 100%;
+    overflow-x: clip;
+    overflow-wrap: anywhere;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    max-width: 100%;
+  }
+
+  input,
+  select,
+  textarea {
+    min-width: 0;
+  }
+
+  img,
+  svg,
+  video,
+  canvas {
+    max-width: 100%;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+.studio-calendar .fc {
+  --fc-border-color: #e4d9c8;
+  --fc-page-bg-color: #fffcf8;
+  --fc-neutral-bg-color: #f3efe7;
+  --fc-today-bg-color: rgba(180, 83, 42, 0.08);
+  --fc-button-bg-color: #b4532a;
+  --fc-button-border-color: #b4532a;
+  --fc-button-hover-bg-color: #8a3d1c;
+  --fc-button-hover-border-color: #8a3d1c;
+  --fc-button-active-bg-color: #231f1b;
+  --fc-button-active-border-color: #231f1b;
+  --fc-event-text-color: #fff;
+}
+
+.studio-calendar {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.studio-calendar .fc {
+  width: 100%;
+}
+
+.studio-calendar .fc .fc-toolbar {
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.studio-calendar .fc .fc-toolbar-title {
+  font-family: var(--font-display), ui-serif, Georgia, serif;
+  font-size: clamp(1rem, 2.4vw, 1.35rem);
+}
+
+@media (max-width: 1023px) {
+  .studio-calendar .fc .fc-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  .studio-calendar .fc .fc-toolbar-chunk {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.35rem;
+  }
+
+  .studio-calendar .fc .fc-toolbar-title {
+    font-size: 1.05rem;
+    text-align: center;
+  }
+
+  .studio-calendar .fc .fc-button {
+    padding: 0.45em 0.7em;
+  }
+
+  .studio-calendar .fc .fc-timegrid-slot-label-cushion,
+  .studio-calendar .fc .fc-timegrid-axis-cushion,
+  .studio-calendar .fc .fc-col-header-cell-cushion {
+    font-size: 0.75rem;
+  }
+
+  .studio-calendar .fc .fc-col-header-cell-cushion {
+    padding: 4px 2px;
+    white-space: normal;
+  }
+
+  .studio-calendar:has(.fc-timeGridWeek-view) .fc {
+    min-width: 42rem;
+  }
+}
+
+@media (max-width: 767px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  main button:not(.fc-button),
+  main a.inline-flex,
+  main input,
+  main select {
+    min-height: 2.75rem;
+  }
+}
+
+.studio-calendar .fc-event.booking-confirmed {
+  background-color: #2563eb;
+  border-color: #1d4ed8;
+}
+
+.studio-calendar .fc-event.booking-completed {
+  background-color: #246349;
+  border-color: #1b4d38;
+}
+
+.studio-calendar .fc-event.booking-cancelled {
+  background-color: #d6d3d1;
+  border-color: #a8a29e;
+  color: #44403c;
+}
+
+.studio-calendar .fc-event.booking-cancelled .fc-event-title,
+.studio-calendar .fc-event.booking-cancelled .fc-event-time {
+  text-decoration: line-through;
+}
